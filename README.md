@@ -26,6 +26,8 @@ Neon Player allows you to extend its functionality through Python plugins. This 
   - [gps.py](#gpspy)
 - [Cloud & Synchronization](#cloud--synchronization)
   - [cloud_events.py](#cloud_eventspy)
+- [Gaze Mapping & AOIs](#gaze-mapping--aois)
+  - [NRIM 2D](#nrim-2d)
 
 ---
 - [Contributing](#contributing)
@@ -111,6 +113,22 @@ Drop the file into your recording folder. If you used our Alpha Lab's [gps tool]
 **Detailed Description:**
 
 Synchronize and manage events between Neon Player and Pupil Cloud. This plugin allows you to push, pull, and compare event data directly within Neon Player to keep your recordings aligned across both platforms.
+
+## Gaze Mapping & AOIs
+
+### [NRIM 2D](https://github.com/a-solonskyi/nrim)
+
+| Screenshot | Brief description / Comments | Author | Date/Version last tested | Link (if external) | License |
+|--- |--- |--- |--- |--- |--- |
+| ![NRIM 2D plugin screenshot](./assets/nrim.webp) | NRIM 2D (*NRIM is Not a Reference Image Mapper*) maps gaze and fixations from the scene video onto a reference image (poster, package, ad, screen), with AOIs, heatmaps, scanpaths and fixation review. Works best with flat-like stimuli. | [@a-solonskyi](https://github.com/a-solonskyi) | 6.1.1 (29/11/26) | [Repo Link](https://github.com/a-solonskyi/nrim) | MIT |
+
+**Detailed Description:**
+
+Finds the reference image in every scene frame (SIFT features + homography on lens-undistorted coordinates) and maps gaze and fixations onto it, entirely locally with no cloud upload. Frames that fail a quality check are rejected rather than guessed, and every gaze sample gets an explicit status. Inside Neon Player you can pick the analysis window (whole recording or between two events), draw AOIs (rectangles/polygons), review doubtful fixations and correct them by hand (logged and reversible), and export R-ready CSVs, AOI metrics, heatmaps, scanpath plots and an interactive offline `report.html`. A command-line tool (`nrim batch`) processes whole studies.
+
+Each frame is matched to the reference as one surface, so it works best with flat-like stimuli (posters, packages, displays, shallow objects). Deep 3D scenes such as shelves or whole rooms work poorly. It is not a replacement for Pupil Cloud's 3D Reference Image Mapper.
+
+**Notes:** Pilot release (v0.9.1). Tested on macOS with Neon Player 6.1.1, using native recordings and Pupil Cloud downloads. Windows is untested so far.
 
 ## Contributing
 
